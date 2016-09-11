@@ -34,18 +34,18 @@ ofxEpilog の詳細な使用方法についてはこちらを参照してくだ�
 
 
 ## サンプルコード
-- `examples/example-ofxEpilogBasicExample`
+- `examples/example-ofxEpilogBasic`
 
   基本的な利用法を実装したサンプルです。接続方法と加工パラメータおよび加工データの送り方について見ることができます。
 
-- `examples/example-ofxEpilogMouseInputExample`
+- `examples/example-ofxEpilogMouseInput`
 
   マウスをドラッグした軌跡がそのまま加工されます。
 
-- `examples/example-ofxEpilogGenerativeExample`
+- `examples/example-ofxEpilogGenerative`
 
   加工データを生成しながら送信するサンプルです。
 
-- `examples/example-ofxEpilogDynamicFocusControlExample`
+- `examples/example-ofxEpilogDynamicFocusControl`
 
   3次元曲面に対してマッピングされたデータ(DXFファイル)を読み込み、レーザーカッターに逐次送信するサンプルです。
