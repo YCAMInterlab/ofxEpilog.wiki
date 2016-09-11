@@ -27,7 +27,7 @@ oF 0.9 からの  `projectGenerator` では既存のプロジェクトにアド�
 
 ```cpp
 #include "ofMain.h"
-#include "ofxEpilog"
+#include "ofxEpilog.h"
 
 class ofApp : public ofBaseApp
 {
