@@ -32,6 +32,7 @@ https://github.com/YCAMInterlab/ofxEpilog/archive/master.zip
 
 ofxEpilog の詳細な使用方法についてはこちらを参照してください。
 
+https://github.com/YCAMInterlab/ofxEpilog/wiki/Developer-Guide-(JP)
 
 ## サンプルコード
 - `examples/example-ofxEpilogBasic`
