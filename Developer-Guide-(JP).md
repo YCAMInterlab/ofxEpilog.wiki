@@ -161,7 +161,7 @@ struct OutputConfig
 
 ### 用意した機種のパラメーター(MachineProfile)と加工パラメーター(OutputProfile)を加工に使用する方法
 
-`MachineProfile` と `OutputConfig` は `ofxEpilog::setup()` メソッドを使用して設定することができます。このメソッドでは加工データとそのパラメーターがエスケープシーケンスを含むテキスト形式で出力可能です。同一の加工パラメーターとで加工パスを再び行いたい場合に利用できます。
+`MachineProfile` と `OutputConfig` は `ofxEpilog::setup()` メソッドを使用して設定することができます。このメソッドでは加工データとそのパラメーターがエスケープシーケンスを含むテキスト形式で出力するかどうかを設定することができます。`true` の場合は `data` ディレクトリに日付を含むテキストファイルが生成されます。これは同一の加工パラメーターとで加工パスを再び行いたい場合に利用できる可能性があります。
 
 ```cpp
 void ofxEpilog::setup(MachineProfile m_profile, OutputConfig out_conf, bool save_pjl=false);
