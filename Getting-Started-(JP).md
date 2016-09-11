@@ -47,6 +47,10 @@ https://github.com/YCAMInterlab/ofxEpilog/wiki/Developer-Guide-(JP)
 
   加工データを生成しながら送信するサンプルです。
 
+- `example-ofxEpilogGenerative-arduino`
+ 
+  arduinoに接続された2つの可変抵抗を使用してベクター加工時のパワーとスピードを変化させながら加工するサンプルです。
+
 - `examples/example-ofxEpilogDynamicFocusControl`
 
   3次元曲面に対してマッピングされたデータ(DXFファイル)を読み込み、レーザーカッターに逐次送信するサンプルです。
