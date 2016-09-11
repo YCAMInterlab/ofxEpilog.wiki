@@ -87,7 +87,7 @@ void setup()
 
 ---
 
-* 使用する Epilog レーザーカッターの機種に依存する、ワークエリアサイズなどのパラメータを`MachineProfile` 構造体を使用して設定します。
+使用する Epilog レーザーカッターの機種に依存する、ワークエリアサイズなどのパラメータを`MachineProfile` 構造体を使用して設定します。
 
 ```cpp
 struct MachineProfile
@@ -126,7 +126,9 @@ const struct MachineProfile ofxEpilog::MINI_18 =
 };
 ```
 
-* `MachineProfile` のほかに、カットスピード、カットパワー、彫刻スピード、彫刻パワー、周波数、DPI、オートフォーカス設定などの加工パラメーターを設定する必要があります。
+---
+
+`MachineProfile` のほかに、カットスピード、カットパワー、彫刻スピード、彫刻パワー、周波数、DPI、オートフォーカス設定などの加工パラメーターを設定する必要があります。これらのパラメーターは `OutputConfig` 構造体で表されます。
 
 ```cpp
 struct OutputConfig
@@ -151,25 +153,28 @@ struct OutputConfig
 };
 ```
 
-* `MachineProfile` と `OutputConfig` は `ofxEpilog::setup()` メソッドを使用して設定することができます。
+---
+
+`MachineProfile` と `OutputConfig` は `ofxEpilog::setup()` メソッドを使用して設定することができます。このメソッドでは加工データとそのパラメーターがエスケープシーケンスを含むテキスト形式で出力可能です。同一の加工パラメーターとで加工パスを再び行いたい場合に利用できます。
 
 ```cpp
 void ofxEpilog::setup(MachineProfile m_profile, OutputConfig out_conf, bool save_pjl=false);
 ```
 
-* レーザーカッターに割り当てられたIPアドレスを使用して接続を開始するには下記のように行います。
+---
 
-このとき第2引数のブーリアンは、加工中を維持するかどうかのフラグを示し、`true` にすることで逐次データを送信しながら加工することができます。
+レーザーカッターに割り当てられたIPアドレスを使用して接続を開始するには下記のように行います。このとき第2引数のブーリアンは、加工中を維持するかどうかのフラグを示し、`true` にすることで逐次データを送信しながら加工することができます。
 
 ```cpp
 bool isConnected = epilogLaser.connect("192.168.3.5", false);
 ```
 
+---
 
-* 接続済みの状態で加工ジョブを送信するには次のように行います。
+接続済みの状態で加工ジョブを送信するには次のように行います。
 
 ```cpp
-// 100mm * 100mm の矩形をカットする
+// 100mm * 100mm の矩形をカットするためのパスを生成
 ofPolyline line;
 line.addVertex(0, 0);
 line.addVertex(100, 0);
@@ -179,14 +184,16 @@ line.addVertex(0, 0);
 
 if(epilogLaser.isConnected())
 {
-  // send polyline
+  // 加工パスを送信
   epilogLaser.send(line);
 }
 ```
 
 _カスタムオブジェクトを加工ジョブとして送信したい場合、 `ofxEpilog::send()`メソッドをオーバーロードしてください。_
 
-* レーザーカッターとのネットワーク接続を切るには次のように行います。
+---
+
+レーザーカッターとのネットワーク接続を切るには次のように行います。
 
 ```cpp
 epilogLaser.disconnect();
