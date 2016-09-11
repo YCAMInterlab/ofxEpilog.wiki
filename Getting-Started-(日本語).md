@@ -1,5 +1,3 @@
-# Getting Started (日本語)
-
 ## 準備するもの
 - Mac OS X (10.8~)
 - Xcode (6.2~)
