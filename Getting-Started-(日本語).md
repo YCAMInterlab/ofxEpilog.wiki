@@ -1,100 +1,53 @@
-## インストール方法
----
-* Open Frameworks がまだダウンロードされていない場合は `of_v0.8.0_osx_release.zip` をダウンロードしてください。
-  現在の所、ofxEpilog はバージョン0.8.0で開発とテストを行っています。
-  **<http://www.openframeworks.cc/download/>**
+# Getting Started (日本語)
 
-* 最新版の ofxEpilog を github からダウンロードしてください。ダウンロードが完了したら任意の場所に展開しましょう。
-  **<https://github.com/YCAMInterlab/ofxEpilog/archive/master.zip>**
+## 準備するもの
+- Mac OS X (10.8~)
+- Xcode (6.2~)
+- openFrameworks (8.0~)
+- Epilog レーザーカッター (FusionあるいはMiniシリーズ)
+- イーサネットケーブルまたはアクセスポインとなど
+- MDF、アクリルなどの加工するための材料
 
-  もしくはコマンドラインがお好きな方は `git clone git://github.com/YCAMInterlab/ofxEpilog.git` をしてください。
-
-* ofxEpilog ディレクトリを `of_v0.8.0_osx_release/addons/` ディレクトリ内にコピーしてください。
-
-
-ofxEpilog の使い方
----
-* __projectGenerator を使用してプロジェクト新規作成にアドオンを追加する場合__
-    addons の項目に ofxNetwork と ofxEpilog を選択し、追加してください。
-    ![projectGenerator screen shot](https://raw.github.com/YCAMInterlab/ofxEpilog/master/images/ofxEpilogAddonUsage1.png)
-
-* __既存のプロジェクトに追加する場合__
-    * ofxNetwork を既に使用していない場合、addons グループの下に New Group でグループを新規作成し、"ofxNetwork" と名前を変更します。
-    * ofxNetwork のグループの下に ofxNetwork/src をドラッグ&ドロップします。
-    * Create groups for any added folders のみチェックが入っている状態で Finish を選択します。
-    * addons グループの下に New Group でグループを新規作成し、"ofxEpilog" と名前を変更します。
-    * ofxEpilog のグループの下に ofxEpilog/src をドラッグ&ドロップします。
-    * Create groups for any added folders のみチェックが入っている状態で Finish を選択します。
-    <img src="https://raw.github.com/YCAMInterlab/ofxEpilog/master/images/ofxEpilogAddonUsage3.png"/>
+## 使い方の手順
+1. openFrameworks のダウンロード
+2. ofxEpilog のダウンロード
+3. openFrameworks のプロジェクトファイルに ofxEpilog と ofxNetwork を追加する。他にも必要なアドオンがあれば追加する。
+4. 加工データを送るコードを実装する。
+5. 加工内容を確認する。
 
 
-* __ofxEpilog クラスの利用方法__
+## 1. openFrameworks のダウンロード
+openFrameworks がまだダウンロードされていない場合は [of_v0.9.3_osx_release.zip](http://openframeworks.cc/versions/v0.9.3/of_v0.9.3_osx_release.zip) をダウンロードしてください。開発環境が正しく準備されていれば、`of_v0.9.3_osx_release/examples/empty/emptyExample` などのサンプルコードが実行できるはずです。(ofxEpilog はバージョン0.9.3で開発とテストを行っています)
 
-    * ヘッダファイルをインクルードします。
-    ```cpp
-    #include "ofxEpilog.h"
-    ```
 
-    * ofxEpilog インスタンスを作成します。
-    ```cpp
-    ofxEpilog epilogLaser;
-    ```
+## 2. ofxEpilog のダウンロードとインストール
+最新版の ofxEpilog を github からダウンロードしてください。ダウンロードが完了したら任意の場所に展開してください。(あるいはコマンドラインから `git clone git://github.com/YCAMInterlab/ofxEpilog.git` でリポジトリをクローンしてください。)
 
-    * 使用する Epilog レーザーカッターの最大加工可能範囲を設定します。
-    ```cpp
-    WorkareaSize fusion;
-    fusion.width = 812;				    		// 横幅 mm
-    fusion.height = 508;			    		// 高さ mm
-    epilogLaser.setWorkareaSize(fusion);
-    ```
+https://github.com/YCAMInterlab/ofxEpilog/archive/master.zip
 
-    * カットスピード、カットパワー、彫刻スピード、彫刻パワー、周波数、DPI、オートフォーカス設定などの加工パラメーターを設定します。
-    ```cpp
-    OutputConfig config;
-    config.vspeed = 80;				    		// カットスピード 1-100%
-    config.vpower = 10;				    		// カットパワー   1-100%
-    config.rspeed = 10;				    		// 彫刻スピード   1-100%
-    config.rpower = 20;				    		// 彫刻パワー     1-100%
-    config.dpi = 200;				        	// DPI            75-1200
-    config.freq = 100;				        	// 周波数         1-100%
-    config.autoFocusEnabled = false;				// オートフォーカス設定
-    epilogLaser.setOutputConfig(config);
-    ```
+展開された ofxEpilog ディレクトリを `of_v0.9.3_osx_release/addons/` ディレクトリ内にコピーしてください。
 
-    * レーザーカッターに割り当てられたIPアドレスを使用して接続を開始します。
-    ```cpp
-    bool isConnected = epilogLaser.connect("192.168.3.5");
-    ```
+## 3. サンプルコードのコンパイルと動作確認
+アドオンが正しくインストールされているかを確認します。ofxEpilog の基本的な使用方法を実装したサンプルコード `examples/example-ofxEpilogBasicExample` のプロジェクトファイルを開き、コンパイルと実行をします。コンパイルエラーや実行できな場合はアドオンの配置に失敗しているか、プロジェクトファイルの開発環境の設定をしなおす必要がある可能性があります。
 
-    * 接続済みの状態で加工ジョブを送信します。加工ジョブの型は `ofPolyline` , `ofImage` , `GMLBuffer (Graffiti Markup Language)` をサポートしています。
-    ```cpp
-    // 100mm * 100mm の矩形をカットする
-    ofPolyline line;
-    line.addVertex(0, 0);
-    line.addVertex(100, 0);
-    line.addVertex(100, 100);
-    line.addVertex(0, 100);
-    line.addVertex(0, 0);
-    line.close();
+なお Epilog レーザーの動作においては、加工が自動的に開始しません。本体の表示パネルに `Job:# ****` と表示されたタイミングで `Go` ボタンを押す事で加工が開始されます。この状態であれあば連続的に加工データを送ることで逐次処理されます。
 
-    ofPtr<HPGLBuffer> hpglBuffer = HPGLBuffer::create(line, epilogLaser.getOutputConfig());
+ofxEpilog の詳細な使用方法についてはこちらを参照してください。
 
-    if(epilogLaser.isConnected())
-    {
-    	bool isSent = epilogLaser.send(hpglBuffer, VECTOR);
-    	ofLog(OF_LOG_NOTICE, "isSent=%d", isSent);
-    }
-    ```
 
-    _カスタムオブジェクトを加工ジョブとして送信したい場合、 `ofPtr<HPGLBuffer> HPGLBuffer::create()` メソッドをオーバーロードするか、 `HPGLBuffer` のサブクラスを作成し、ファクトリメソッドを追加することで可能になります。_
+## サンプルコード
+- `examples/example-ofxEpilogBasicExample`
 
-    * 接続を切ります。
-    ```cpp
-    epilogLaser.disconnect();
-    ```
+  基本的な利用法を実装したサンプルです。接続方法と加工パラメータおよび加工データの送り方について見ることができます。
 
-サンプルプログラム
----
-* example-ofxEpilogBasicExample
-* example-ofxEpilogGMLExample
-* example-ofxEpilogLiveExample
+- `examples/example-ofxEpilogMouseInputExample`
+
+  マウスをドラッグした軌跡がそのまま加工されます。
+
+- `examples/example-ofxEpilogGenerativeExample`
+
+  加工データを生成しながら送信するサンプルです。
+
+- `examples/example-ofxEpilogDynamicFocusControlExample`
+
+  3次元曲面に対してマッピングされたデータ(DXFファイル)を読み込み、レーザーカッターに逐次送信するサンプルです。
